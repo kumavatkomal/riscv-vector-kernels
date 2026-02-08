@@ -1,0 +1,42 @@
+# Build
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.so.*
+*.elf
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+.eggs/
+venv/
+.venv/
+*.egg
+
+# Auto-tuner generated configs
+autotuner/configs/*.json
+
+# Benchmark results (keep directory but ignore results)
+benchmark/results/*.csv
+benchmark/results/*.json
+benchmark/results/*.png
+
+# Temporary
+/tmp/
+*.tmp
