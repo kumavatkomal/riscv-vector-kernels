@@ -62,7 +62,7 @@ rovkl_status_t rovkl_gemv_f32(
             vfloat32m8_t vx = __riscv_vle32_v_f32m8(&x[j], vl);
 
             /* acc += A[i,j] * x[j] */
-            acc = __riscv_vfmacc_vv_f32m8(acc, va, vx, vl);
+            acc = __riscv_vfmacc_vv_f32m8_tu(acc, va, vx, vl);
 
             j += vl;
         }

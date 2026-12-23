@@ -66,7 +66,7 @@ rovkl_status_t rovkl_fir_f32(
              * This is the most critical operation - 1 FMA per cycle
              * on most RVV implementations.
              */
-            acc = __riscv_vfmacc_vv_f32m4(acc, vx, vh, vl);
+            acc = __riscv_vfmacc_vv_f32m4_tu(acc, vx, vh, vl);
 
             x += vl;
             h += vl;
@@ -133,7 +133,7 @@ rovkl_status_t rovkl_fir_q15(
              * acc(int32) += sext(vx) * sext(vh)
              * This produces Q30 results accumulated in int32.
              */
-            acc = __riscv_vwmacc_vv_i32m8(acc, vx, vh, vl);
+            acc = __riscv_vwmacc_vv_i32m8_tu(acc, vx, vh, vl);
 
             x += vl;
             h += vl;

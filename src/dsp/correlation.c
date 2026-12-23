@@ -84,7 +84,7 @@ rovkl_status_t rovkl_correlate_f32(
             vfloat32m8_t vx = __riscv_vle32_v_f32m8(px, vl);
             vfloat32m8_t vy = __riscv_vle32_v_f32m8(py, vl);
 
-            acc = __riscv_vfmacc_vv_f32m8(acc, vx, vy, vl);
+            acc = __riscv_vfmacc_vv_f32m8_tu(acc, vx, vy, vl);
 
             px += vl;
             py += vl;
@@ -136,7 +136,7 @@ rovkl_status_t rovkl_autocorrelate_f32(
             vfloat32m8_t vx = __riscv_vle32_v_f32m8(px, vl);
             vfloat32m8_t vy = __riscv_vle32_v_f32m8(py, vl);
 
-            acc = __riscv_vfmacc_vv_f32m8(acc, vx, vy, vl);
+            acc = __riscv_vfmacc_vv_f32m8_tu(acc, vx, vy, vl);
 
             px += vl;
             py += vl;

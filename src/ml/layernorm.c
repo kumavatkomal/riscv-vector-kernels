@@ -52,7 +52,7 @@ rovkl_status_t rovkl_layernorm_f32(
         while (i < n) {
             size_t vl = __riscv_vsetvl_e32m8(n - i);
             vfloat32m8_t vx = __riscv_vle32_v_f32m8(&x[i], vl);
-            vacc = __riscv_vfadd_vv_f32m8(vacc, vx, vl);
+            vacc = __riscv_vfadd_vv_f32m8_tu(vacc, vacc, vx, vl);
             i += vl;
         }
 
@@ -83,7 +83,7 @@ rovkl_status_t rovkl_layernorm_f32(
              * vfmacc: acc += diff * diff
              * This computes sum of squares in a single FMA instruction.
              */
-            vacc = __riscv_vfmacc_vv_f32m8(vacc, vdiff, vdiff, vl);
+            vacc = __riscv_vfmacc_vv_f32m8_tu(vacc, vdiff, vdiff, vl);
 
             i += vl;
         }
